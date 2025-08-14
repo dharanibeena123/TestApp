@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<siteMap xmlns="http://schemas.microsoft.com/AspNet/SiteMap-File-1.0">
+  <siteMapNode title="^SiteHome^Home^SiteHome^" description="" url="~/Default.aspx">
+    <siteMapNode title="Profile Details" description="" url="~/Pages/Home.aspx" cssClass="material-icon-account_box" />
+    <siteMapNode title="Dashboard" description="" url="~/Pages/Dashboard.aspx" roles="*" />
+    <siteMapNode title="Users" description="" url="~/Pages/Users.aspx" roles="*" />
+  </siteMapNode>
+</siteMap>

@@ -1,0 +1,904 @@
+body.app-has-sidebar-left:not(.app-has-minisidebar-left) .app-bar-toolbar .app-logo {
+    left: 20px;
+}
+
+
+.app-listview:not(.app-grid) .Pending > .ui-btn::after {
+    display: inline-block;
+    font-family: 'Glyphicons Halflings';
+    font-style: normal;
+    font-weight: normal;
+    line-height: 1;
+    position: absolute;
+    /* change these properties*/
+    content: "CHECKED IN";
+    color: blue;
+    font-size: 1.5em;
+    bottom: 30px;
+    right: 90px;
+    left:1200px;
+    padding-left: 2em;
+    opacity: .50;
+ font-weight:bold;
+background-color: #67e647;
+}
+
+.app-listview:not(.app-grid) .InProcess > .ui-btn::after {
+    display: inline-block;
+    font-family: 'Glyphicons Halflings';
+    font-style: normal;
+    font-weight: normal;
+    line-height: 1;
+    position: absolute;
+    /* change these properties*/
+    content: "IN-PROCESS";
+    color: orange;
+    font-size: 1.5em;
+    bottom: 30px;
+    right: 100px;
+    left:1200px;
+    padding-left: 2em;
+    opacity: .50;
+ font-weight:bold;
+background-color: white;
+}
+
+
+.app-listview:not(.app-grid) .Done > .ui-btn::after {
+    display: inline-block;
+    font-family: 'Glyphicons Halflings';
+    font-style: normal;
+    font-weight: normal;
+    line-height: 1;
+    position: absolute;
+    /* change these properties*/
+    content: "DONE";
+    color: green;
+    font-size: 1.5em;
+    bottom: 30px;
+    right: 100px;
+    left:1200px;
+    padding-left: 2em;
+    opacity: .50;
+ font-weight:bold;
+background-color: #e4f961;
+}
+
+
+
+.app-popup-listview .ui-panel-inner li {
+    line-height: normal !important;
+    border: solid 2px #d3d3d396 !important;
+    border-radius: 6px !important;
+    background-color: white !important;
+}
+
+
+.app-grid-header {
+        background-color: #9affdd57 !important;
+    color: black !important;
+    font-weight: bold !important;
+}
+.app-density-condensed .app-page-header h1 {
+    font-size: 14px !important;
+    color:#e98307 !important;
+    font-weight:bold !important;
+}
+
+.ui-panel:not(.app-sidebar) li:not(.ui-li-static):not(.app-list-instruction):not(.ui-li-divider) {
+    background-color: #fff !important;
+   /* border: solid 0.5px #d3d3d36b !important;*/
+}
+
+li.dv-item.PINClass {
+    background-color: #f77373cc;
+    color:white;   
+    
+     }
+
+
+	
+	.app-grid .Active .app-field-ActiveYN,
+.app-ActiveYN .app-field-ActiveYN {    
+    color: black;
+background-color: #67e647;
+border-radius: 5px;
+text-align: center;
+  }
+	
+	
+	
+		.app-grid .ActiveNo .app-field-ActiveYN,
+.app-ActiveYN .app-field-ActiveYN {    
+color: black;
+background-color: #eddf82;
+border-radius: 5px;
+text-align: center;
+  }
+
+
+	
+
+.app-grid .ParentCSS .app-field-IsParent,
+.app-IsParent .app-field-IsParent{    
+    color: #0072C6;
+Font-weight: bold;
+    }
+
+.app-grid .ParentCSS .app-field-AccNo,
+.app-AccNo .app-field-AccNo{    
+    color: #0072C6;
+Font-weight: bold;
+    }
+
+.app-grid .ParentCSS .app-field-PAccNo,
+.app-PAccNo .app-field-PAccNo{    
+    color: #0072C6;
+Font-weight: bold;
+    }
+	
+	
+.app-grid .ParentCSS .app-field-AccountName,
+.app-AccountName .app-field-AccountName{    
+    color: #0072C6;
+Font-weight: bold;
+    }
+
+
+.app-grid .ParentCSS .app-field-AccName,
+.app-AccName .app-field-AccName{    
+    color: #0072C6;
+Font-weight: bold;
+    }
+	
+.app-grid .ParentCSS .app-field-AccName_AR,
+.app-AccName_AR .app-field-AccName_AR{    
+    color: #0072C6;
+Font-weight: bold;
+    }
+	
+.app-grid .ParentCSS .app-field-AccountName_AR,
+.app-AccountName .app-field-AccountName{    
+    color: #0072C6;
+Font-weight: bold;
+    }
+
+.app-grid .CompCSS .app-field-IsParent,
+.app-IsParent .app-field-IsParent{    
+    color: #0072C6;
+font-weight:bold
+    }
+
+.app-grid .CompCSS .app-field-Name,
+.app-Name .app-field-Name{    
+    color: #0072C6;
+font-weight:bold
+    }
+
+.app-grid .LevelCSS  .app-field-LevelNo,
+.app-LevelNo .app-field-LevelNo{    
+    color: #0072C6;
+font-weight:bold;
+    }
+.app-grid .LevelCSS  .app-field-PAccNo,
+.app-PAccNo .app-field-PAccNo{    
+    color: #0072C6;
+font-weight:bold;
+    }
+
+.app-grid .Licenses .app-field-EndDate,
+.app-EndDate .app-field-EndDate{    
+    background-color: red;
+Font-weight: bold;
+    }
+
+.app-grid .CatCSS .app-field-IsParent,
+.app-IsParent .app-field-IsParent{    
+    color: #0072C6;
+Font-weight: bold;
+    }
+
+.app-grid .CatCSS .app-field-CategoryName,
+.app-CategoryName .app-field-CategoryName{    
+    color: #0072C6;
+Font-weight: bold;
+    }
+
+.app-grid .SuppCSS .app-field-IsParent,
+.app-IsParent .app-field-IsParent{    
+    color: #0072C6;
+Font-weight: bold;
+    }
+
+.app-grid .SuppCSS .app-field-VendorName,
+.app-VendorName .app-field-VendorName{    
+    color: #0072C6;
+Font-weight: bold;
+    }
+
+.app-grid .SuppCSS .app-field-VendorName_AR,
+.app-VendorName_AR .app-field-VendorName_AR{    
+    color: #0072C6;
+Font-weight: bold;
+    }
+
+.app-grid .SuppCSS .app-field-DeptName,
+.app-DeptName .app-field-DeptName{    
+    color: #0072C6;
+Font-weight: bold;
+    }
+
+.app-grid .SuppCSS .app-field-DeptName_AR,
+.app-DeptName_AR .app-field-DeptName_AR{    
+    color: #0072C6;
+Font-weight: bold;
+    }
+
+.app-grid .TLCSS .app-field-ItemType,
+.app-ItemType .app-field-ItemType{    
+    color: red;
+Font-weight: bold;
+    }
+
+.app-grid .TrialCSS .app-field-Debit, 
+.app-Debit .app-field-Debit{    
+    color: #0072C6;
+Font-weight: bold;
+    }
+
+.app-grid .TrialCSS .app-field-Credit, 
+.app-Credit .app-field-Credit{    
+   color: #0072C6;
+Font-weight: bold;
+    }
+.app-grid .TrialCSS .app-field-Opening, 
+.app-Opening .app-field-Opening{    
+    color: #0072C6;
+Font-weight: bold;
+    }
+.app-grid .TrialCSS .app-field-Closing, 
+.app-Closing .app-field-Closing{    
+    color: #0072C6;
+Font-weight: bold;
+    }
+.app-grid .Licenses .app-field-IqamaExpriyDate, 
+.app-IqamaExpriyDate .app-field-lIqamaExpriyDate{    
+color: red;
+Font-weight: bold;
+  }
+
+.app-grid .Licenses .app-field-IqamaNo, 
+.app-IqamaNo .app-field-IqamaNo{    
+color: red;
+Font-weight: bold;
+  }
+
+.app-grid .EmpLive .app-field-EmployeeStatus, 
+.app-EmployeeStatus .app-field-EmployeeStatus{    
+color: Green;
+Font-weight: bold;
+  }
+  .app-grid .EmpTer .app-field-EmployeeStatus, 
+.app-EmployeeStatus .app-field-EmployeeStatus{    
+color: red;
+Font-weight: bold;
+  }
+
+
+#app-banner, [data-container="collapsible"] [data-container="toggle"], [data-container="collapsible"] [data-container="row"].app-has-description {
+    background-color: #add8e66e !important;
+}
+
+.app-grid .QKCust_CSS .app-field-VendorName, 
+.app-VendorName .app-field-VendorName{    
+color: Green;
+Font-weight: bold;
+  }
+
+.app-grid .ApprovedCSS .app-field-Approved_Status, 
+.app-Approved_Status .app-field-Approved_Status{    
+color: Green;
+Font-weight: bold;
+  }
+
+.app-grid .JVLineCSS{    
+background-color: #fba40575;
+  }
+  
+  .app-grid .Duplicate{    
+background-color: #F88379;
+  }
+
+.app-grid .JECSS{    
+background-color: #fba40533 !important;
+  }
+  
+.app-grid .PLCSS{    
+background-color: #c6e5ed;
+font-weight:bold;
+  }
+
+li.dv-item.PLCSS a.ui-btn {
+    color: black;
+    font-weight: bold;
+}
+  
+  
+body:not(.app-has-sidebar-left):not(.app-hosted) .app-bar-toolbar .app-logo, .app-has-minisidebar-left .app-bar-toolbar .app-logo {
+    color: #fff;
+    
+}
+
+.app-desktop .app-bar-buttons .ui-btn:not(:hover):not(.ui-btn-active), body:not(.app-desktop) .app-bar-buttons .ui-btn:not(.ui-btn-active), .app-popup-buttons .ui-btn:not(:hover):not(.ui-btn-active) {
+    background-color: #206090 !important;
+    border-color: #006395cc !important;
+    color: white !important;
+    border-radius: 5px !important;
+    padding: 6px 16px !important;
+}
+.app-bar-buttons [data-action-path].ui-btn.ui-btn-active {
+    
+      border-radius: 5px !important;
+    padding: 6px 16px !important;
+}
+
+.app-desktop .app-hscrollbar2 .app-hscrollbar-handle {
+    height: 10px !important;
+}
+.app-density-condensed .app-echo .app-hscrollbar2 {
+    margin-top: -3px !important;
+    height: 10px !important;
+}
+.app-bar-footer .app-hscrollbar2 {
+    margin-top: 0;
+    height: 10px !important;
+}
+.app-bar-footer.app-bar-footer-flat .app-bar-hscrollbar {
+    border-color: #ccc;
+    height: 10px !important;
+}
+.app-vscrollbar .app-vscrollbar-handle, .app-hscrollbar2 .app-hscrollbar-handle {
+    background-color: #808080ba;
+}
+
+.app-density-condensed .app-page-header h2, .app-density-condensed [data-container="collapsible"] [data-container="toggle"] .app-collapsible-toggle-text {
+    font-size: 12px !important;
+    font-weight: bold !important;
+}
+
+[data-state="write"] [data-control="label"], [data-state="write"] [data-input="none"] {
+    color: black !important;
+}
+
+.app-bar-actions .ui-btn, .app-bar-actions h3 {
+    color: black !important;
+	border: solid 0.5px #b7b4b4 !important;
+    border-radius: 5px !important;
+}
+
+.app-bar-actions .ui-btn:not(.ui-icon-notext):not(.ui-btn-active), .app-echo-controls .ui-btn:not(.ui-icon-notext):not(.ui-btn-active) {
+    color: black !important;
+	border: solid 0.5px #b7b4b4 !important;
+    border-radius: 5px !important;
+    /* font-weight: bold; */
+}
+
+
+
+ .app-grid .OnDuty .app-field-Ins_Status, 
+.app-OnDuty .app-field-OnDuty{    
+color: #c89666;
+background-color: #51d0de;
+border-radius: 5px;
+text-align: center;
+Font-weight: bold;
+  }
+  
+
+.app-grid .PRTCSS .app-field-IsParent, 
+.app-IsParent .app-field-IsParent{    
+color: Orange;
+Font-weight: bold;
+  }
+  
+ .app-grid .ApprvCSS .app-field-IsApproved, 
+.app-IsApproved .app-field-IsApproved{    
+color: #e98307;
+Font-weight: bold;
+  }
+  
+   .app-grid .TNewCSS .app-field-TxnStatus, 
+.app-TxnStatus .app-field-TxnStatus{    
+color: white;
+background-color: #ffa500a8;
+border-radius: 5px;
+text-align: center;
+  }
+  
+   .app-grid .TPRTCSS .app-field-TxnStatus, 
+.app-TxnStatus .app-field-TxnStatus{    
+color: white;
+background-color: #ffa50080;
+border-radius: 5px;
+text-align: center;
+  }
+  
+  .app-density-condensed .app-sidebar .ui-btn:not(.ui-mini):not(.ui-btn-icon-notext) {
+    font-size: 12px;
+
+}
+
+/*.app-sidebar .app-bar-toolbar-bottom .ui-btn:not(.ui-btn-active):not(:hover) {
+    background-color: transparent;
+    display: none;
+}*/
+
+.app-has-sidebar-left .app-menu-strip-has-title .app-menu-strip-title {
+    padding-left: 16px;
+    font-weight: bold;
+    color: orange;
+	font-size:12px !important;
+}
+
+.app-icon, .app-icon:after, .ui-btn::after, .ui-btn .glyphicon::before, .app-bar-tabs ul li span, [data-layout="form"] .ui-btn .app-icon {
+    color: white;
+}
+
+.app-bar-toolbar {
+    background-color: #206090;
+    border-color: white;
+}
+
+#app-banner, [data-container="collapsible"] [data-container="toggle"], [data-container="collapsible"] [data-container="row"].app-has-description {
+    background-color: #ffa5003d!important;
+}
+
+.app-icon, .app-icon:after, .ui-btn::after, .ui-btn .glyphicon::before, .app-bar-tabs ul li span, [data-layout="form"] .ui-btn .app-icon {
+    color: grey;
+}
+
+/*.app-page-modal-title, .ui-page.app-page-modal .app-page-header {
+    background-color: #206090 !important;
+}*/
+
+.app-popup-icon-left .ui-listview li .ui-btn:not(.ui-btn-icon-notext):not(.ui-mini) {
+    padding: 12px 36px 12px 56px;
+    border-bottom: solid 0.5px lightgrey;
+	font-weight:bold;
+}
+
+.app-page-modal-title .app-btn, .app-page-modal-title .app-icon, body:not(.app-hosted) .app-bar-toolbar .ui-btn:before, body:not(.app-hosted) .app-bar-toolbar .ui-btn:after, body:not(.app-hosted) .app-bar-toolbar .ui-btn, body:not(.app-hosted) .app-bar-toolbar .ui-btn .app-icon, body:not(.app-hosted) .app-bar-toolbar .ui-btn .app-icon:before, body:not(.app-hosted) .app-bar-toolbar .ui-btn .app-icon:after, body:not(.app-hosted) .app-back-text {
+    color: white !important;
+}
+
+.app-page-modal-title, .ui-page.app-page-modal .app-page-header {
+    background-color: #206090 !important;
+}
+
+
+    .app-grid .IsParentYN .app-field-HospitalName, 
+.app-HospitalName .app-field-HospitalName{    
+color: blue;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+  
+  .app-grid .IsParentYN .app-field-IsParentYN, 
+.app-IsParentYN .app-field-IsParentYN{    
+color: blue;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+  
+      .app-grid .IsParentYNNo .app-field-HospitalName, 
+.app-HospitalName .app-field-HospitalName{    
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+  
+       .app-grid .IsParentYNNo .app-field-IsParentYN, 
+.app-IsParentYN .app-field-IsParentYN{    
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+  
+         .app-grid .Yes .app-field-IsActiveYN, 
+.app-IsActiveYN .app-field-IsActiveYN{    
+background-color: Green;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+  
+         .app-grid .No .app-field-IsActiveYN, 
+.app-IsActiveYN .app-field-IsActiveYN{    
+background-color: Orange;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+  
+  
+           .app-grid .No .app-field-ActiveYN, 
+.app-ActiveYN .app-field-ActiveYN{    
+background-color: Orange;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+  
+  
+         .app-grid .New .app-field-Approved_Status, 
+.app-Approved_Status .app-field-Approved_Status{    
+color: white;
+background-color: gray;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+  
+  
+         .app-grid .Approved .app-field-Approved_Status, 
+.app-Approved_Status .app-field-Approved_Status{    
+background-color: Green;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+  
+         .app-grid .DocTypeID .app-field-EmployeeName, 
+.app-EmployeeName .app-field-EmployeeName{    
+color: blue;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+  
+           .app-grid .Draft .app-field-Approved_Status, 
+.app-Approved_Status .app-field-Approved_Status{    
+color: white;
+background-color: blue;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+           .app-grid .DocTypeID .app-field-PatientName, 
+.app-PatientName .app-field-PatientName{    
+color: blue;
+background-color:#eef9fd;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+  
+             .app-grid .Approve .app-field-ApprovalStatus, 
+.app-ApprovalStatus .app-field-ApprovalStatus{    
+color: white;
+background-color:Green;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+
+  
+
+           .app-grid .ApprovedS .app-field-ApprovedStatus, 
+.app-ApprovedStatus .app-field-ApprovedStatus{    
+color: white;
+background-color:Green;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+
+           .app-grid .Draft .app-field-ApprovedStatus, 
+.app-ApprovedStatus .app-field-ApprovedStatus{    
+color: blue;
+background-color:#eef9fd;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+  
+             .app-grid .Draft .app-field-ApprovalStatus, 
+.app-ApprovalStatus .app-field-ApprovalStatus{    
+color: blue;
+background-color:#eef9fd;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+
+.app-grid .Avilable{    
+background-color: #9AC767;
+  }
+
+
+.app-grid .Booked{    
+background-color: #29B6F6;
+  }
+
+.app-grid .OverBook{    
+background-color: #D8B033;
+  }
+  
+  .AppBooked > .ui-btn:not(:hover):not(.app-selected):not(.ui-btn-active),
+.AppBooked > .ui-btn:not(:hover):not(.app-selected):not(.ui-btn-active) .app-frozen-spacer {
+    /* change this property */
+    background-color: #ffb914!important;
+	color: black!important;
+}
+
+
+.AppConform > .ui-btn:not(:hover):not(.app-selected):not(.ui-btn-active),
+.AppConform > .ui-btn:not(:hover):not(.app-selected):not(.ui-btn-active) .app-frozen-spacer {
+    /* change this property */
+    background-color: #39FF14 !important;
+	color: black!important;
+}
+
+
+
+.AppCancel > .ui-btn:not(:hover):not(.app-selected):not(.ui-btn-active),
+.AppCancel > .ui-btn:not(:hover):not(.app-selected):not(.ui-btn-active) .app-frozen-spacer {
+    /* change this property */
+    background-color: #ff144f!important;
+	color: black!important;
+}
+
+.VisitCreated > .ui-btn:not(:hover):not(.app-selected):not(.ui-btn-active),
+.VisitCreated > .ui-btn:not(:hover):not(.app-selected):not(.ui-btn-active) .app-frozen-spacer {
+    /* change this property */
+    background-color: #0072C6 !important;
+	color: white!important;
+}
+
+.app-grid .VisitPat .app-field-PatientName, 
+.app-PatientName .app-field-PatientName{    
+color: blue;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+
+
+
+.FirstVisit > .ui-btn:not(:hover):not(.app-selected):not(.ui-btn-active),
+.FirstVisit > .ui-btn:not(:hover):not(.app-selected):not(.ui-btn-active) .app-frozen-spacer {
+    /* change this property */
+    background-color: #c8fa7c !important;
+	color: black !important;
+font-weight:bold;
+border-radius: 5px;
+}
+
+.FollowUP > .ui-btn:not(:hover):not(.app-selected):not(.ui-btn-active),
+.FollowUP > .ui-btn:not(:hover):not(.app-selected):not(.ui-btn-active) .app-frozen-spacer {
+    /* change this property */
+    background-color: #f9cf8d !important;
+	color: black !important;
+font-weight:bold;
+border-radius: 5px;
+}
+
+
+.Banner > .ui-btn:not(:hover):not(.app-selected):not(.ui-btn-active),
+.Banner > .ui-btn:not(:hover):not(.app-selected):not(.ui-btn-active) .app-frozen-spacer {
+    /* change this property */
+    background-color: #c9f1fa !important;
+	color: black !important;
+font-weight:bold;
+border-radius: 5px;
+}
+
+.app-grid .Low .app-field-AlertMessage, 
+.app-AlertMessage .app-field-AlertMessage{    
+color: black;
+background-color:#f07b69;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+  
+  .app-grid .Normal .app-field-AlertMessage, 
+.app-AlertMessage .app-field-AlertMessage{    
+color: black;
+background-color:#83f793;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+  
+    .app-grid .High .app-field-AlertMessage, 
+.app-AlertMessage .app-field-AlertMessage{    
+color: black;
+background-color:#f5dc98;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+  
+ .app-grid .UnPaid{    
+background-color: #f2ebc7;
+  }
+  
+   .app-grid .Paid{    
+background-color: #9AC767;
+  }
+  
+               .app-grid .Cancel .app-field-ApprovalStatus, 
+.app-ApprovalStatus .app-field-ApprovalStatus{    
+color: white;
+background-color:red;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+  
+           .app-grid .Approvedg .app-field-ApprovedStatus, 
+.app-ApprovedStatus .app-field-ApprovedStatus{  
+color: white;  
+background-color: Green;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+        .app-grid .PName .app-field-EmployeeName, 
+.app-EmployeeName .app-field-EmployeeName{    
+color: blue;
+border-radius: 5px;
+text-align: left;
+font-weight:bold;
+  }
+
+
+        .app-grid .Enabled .app-field-IsActive,
+.app-IsActive.app-field-IsActive{    
+color: white;  
+background-color: Green;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+
+        .app-grid .Disabled .app-field-IsActive,
+.app-IsActive.app-field-IsActive{    
+color: black;
+background-color: red;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+  
+          .app-grid .Blocked .app-field-Status,
+.app-Status.app-field-Status{    
+color: white;
+background-color: red;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+  
+            .app-grid .Completed .app-field-Status,
+.app-Status.app-field-Status{    
+color: white;
+background-color: green;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+    
+            .app-grid .InProgress .app-field-Status,
+.app-Status.app-field-Status{    
+color: white;
+background-color: orange;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+  
+  
+              .app-grid .Open .app-field-Status,
+.app-Status.app-field-Status{    
+color: white;
+background-color: blue;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+
+
+ 
+  
+  
+  .app-bar-toolbar .app-logo, .app-kiosk .app-logo {
+    display: inline-block;
+    position: absolute;
+    left: 60px !important;
+    font-weight: normal;
+    height: 56px;
+    line-height: 60px;
+    font-size: 14px;
+    text-transform: uppercase;
+    /* color: #000; */
+    font-weight: 600;
+    padding: 0 8px 0 0;
+    cursor: default;
+    max-width: 50%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+[data-state="write"] [data-control="label"], [data-state="write"] [data-input="none"] {
+    color: black !important;
+    font-style: italic;
+    font-size: larger;
+}
+
+  .NextD > .ui-btn:not(:hover):not(.app-selected):not(.ui-btn-active),
+.NextD > .ui-btn:not(:hover):not(.app-selected):not(.ui-btn-active) .app-frozen-spacer {
+    /* change this property */
+    background-color: #c8fa7c !important;
+	color: black !important;
+font-weight:bold;
+border-radius: 5px;
+}
+
+
+  .ExtendYN > .ui-btn:not(:hover):not(.app-selected):not(.ui-btn-active),
+.ExtendYN > .ui-btn:not(:hover):not(.app-selected):not(.ui-btn-active) .app-frozen-spacer {
+    /* change this property */
+    background-color: #c8fa7c !important;
+	color: black !important;
+font-weight:bold;
+border-radius: 5px;
+}
+
+              .app-grid .Draft .app-field-LeaveStatus,
+.app-LeaveStatus.app-field-LeaveStatus{    
+color: white;
+background-color: blue;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+  
+              .app-grid .SendForApp .app-field-LeaveStatus,
+.app-LeaveStatus.app-field-LeaveStatus{    
+color: white;
+background-color: orange;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+  
+  
+              .app-grid .Approve .app-field-LeaveStatus,
+.app-LeaveStatus.app-field-LeaveStatus{    
+color: white;
+background-color: green;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+  
+            .app-grid .Reject .app-field-LeaveStatus,
+.app-LeaveStatus.app-field-LeaveStatus{    
+color: white;
+background-color: red;
+border-radius: 5px;
+text-align: center;
+font-weight:bold;
+  }
+  
+  
+              .app-grid .ExtraLeave .app-field-Type,
+.app-Type.app-field-Type{    
+color: red;
+text-align: center;
+font-weight:bold;
+  }

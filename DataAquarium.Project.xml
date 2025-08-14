@@ -1,0 +1,70 @@
+<!-- 
+  This file is provided to store the settings for your Data Aquarium project. 
+  You can safely delete this file if no further code generation is planned.
+-->
+<project compatibility="20111118" dataModel="required" appFolder="app" displayName="TestApp" group="" type="Web Site Factory" subscriptionLevel="Unlimited" name="TestApp" prettyName="Test App" appGenVersion="8.9.23.0" codeDomProvider="CSharp" targetFramework="4.6" userInterface="TouchUI" pageImplementation="aspx" sourceControl="" xmlns="urn:schemas-codeontime-com:data-aquarium-project">
+  <connectionString hostDatabaseSharing="false" sessionStateMode="Custom">Data Source=DESKTOP-H310JK6\SQLEXPRESS;Initial Catalog=TestDataBase;Integrated Security=True;</connectionString>
+  <providerName>System.Data.SqlClient</providerName>
+  <namespace>MyCompany</namespace>
+  <webServer run="true" port="31766" preview="Browser" client="">
+    <webConfig>&lt;system.webServer&gt;
+&lt;security&gt;
+      &lt;requestFiltering&gt;
+        &lt;requestLimits maxUrl="10999" maxQueryString="9999" maxAllowedContentLength="2294967295"/&gt;
+      &lt;/requestFiltering&gt;
+    &lt;/security&gt;
+&lt;/system.webServer&gt;</webConfig>
+  </webServer>
+  <features useSaveAndNew="true" pageHeader="&lt;b&gt;PULSE&lt;/b?" copyright="&lt;p style=&quot;text-align:center;&quot;&gt;PULSE@2023-2024 &lt;/p&gt;" annotations="false" annotationsPath="" newColumn="true" floating="false" maxGridFields="100" multiSelect="false" batchEdit="false" advancedSearch="false" advancedLookup="false" relationshipExplorer="false" enablePermalinks="false" enableHistory="false" enableTransactions="false" showModalForms="true" tabViewSelection="0">
+    <navigation detectUnderscoreSeparatedSchema="" />
+    <blob allowUploadOnInsert="true" />
+    <framework scriptOnly="true" useExtenders="false" />
+    <grid actionColumn="false" />
+    <touch desktopDisplayDensity="Tiny" mobileDisplayDensity="Tiny" transitions="slide" sidebar="Landscape" labelsInList="DisplayedBelow" initialListMode="SeeAll" menu="toolbar" promoteActions="false" smartDates="false" mapApiIdentifier="" mapApiIdentifierMobile="" />
+    <cms searchEngine="" analysisEngine="" analysisOnDataPages="false" />
+    <ease urlHashing="false">
+      <auditing>Modified By User Name =  UpdatedBy
+Modified On Date          = UpdatedDatetime
+Created By User Name  = CreatedBy
+Created On Date           = CreatedDatetime
+</auditing>
+    </ease>
+    <packageProperties></packageProperties>
+    <smtp deliveryMethod="Network" deliveryFormat="" from="" clientDomain="" targetName="" host="" port="" defaultCredentials="true" enableSsl="false" username="" password="" />
+    <addons OfflineSync="" ContentMaker="" />
+  </features>
+  <reports enabled="true" version="15" />
+  <host path="" url="" />
+  <databaseObjectFilter generate="ControllersAndPages"></databaseObjectFilter>
+  <bll normalizeModelNames="true" discoveryDepth="3" labelFormatExpression="" selectMethod="Select" selectSingleMethod="SelectSingle" insertMethod="Insert" updateMethod="Update" deleteMethod="Delete" generateSharedBusinessRules="true" includeViews="true" tabViewSelection="0">
+    <fieldMap></fieldMap>
+    <keys></keys>
+    <fieldsToIgnore></fieldsToIgnore>
+    <fieldsToHide></fieldsToHide>
+    <customLabels></customLabels>
+  </bll>
+  <membership enabled="false" providerName="System.Data.SqlClient" connectionString="" windowsAuthentication="false" activeDirectory="false" customSecurity="true" dedicatedLogin="true" displayRememberMe="true" rememberMeSet="false" displaySignUp="false" displayPasswordRecovery="false" displayMyAccount="true" displayHelp="true" idleUserDetectionTimeout="100" tabViewSelection="2" validationKey="2C31FE10C94442C159DBB95AD3F3C5849B28D57988B2C96A2D7DC451E3C6A03F340CA0E9A044D6A507AEBA24CC3794A903EF7EE765DF8B1EDF85CC9439BA75CF">
+    <adConfig></adConfig>
+    <config>table Users = Users
+column [int|uiid] UserID = UserID
+column [text] UserName = UserName
+column [text] Password = Password
+column [text] Email = Email
+
+table Roles = Roles
+column [int|uiid] RoleID = RoleID
+column [text] RoleName = RoleName
+
+table UserRoles = UserRoles
+column [int|uiid] UserID = UserID
+column [int|uiid] RoleID = RoleID
+</config>
+  </membership>
+  <globalization uiCulture="en-US" culture="en-US" enableClientBasedCulture="false" supportedCultures="en-US,en-US; " googleTranslateApiKey="" />
+  <layout name="Classic" menuStyle="MultiLevel" />
+  <theme name="Azure" />
+  <publish mode="FileSystem">
+    <fileSystem external="false">{"path":"","previewUrl":"","webConfigCustomizations":{}}</fileSystem>
+    <ftp external="true" />
+  </publish>
+</project>

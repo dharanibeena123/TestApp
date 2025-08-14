@@ -1,0 +1,50 @@
+﻿	{
+  "splash":{
+    "enabled":false,
+  },
+  "barcodeReader": {
+    "enabled": true
+  },
+   "server": {
+    "2FA": {
+      "enabled": false
+    },  
+   },
+   "MyAccount":{
+      "enabled": false
+    },
+   "membership": {
+    "enabled": false,
+    "help": false,
+    "accountManager": {
+      "enabled": false
+    },
+  
+  },
+  "ui": {
+    "ui.readingPane.background": false,
+	"menu": {
+      "location": "sidebar",
+      "apps": {
+        "tiles": false,
+        "location": "sidebar"
+      }
+	}
+    },
+    "scrollbars": {
+      "wide": true
+    },
+    "theme": {
+      "icons": "inlined"
+    },
+
+    
+  	"server": {
+    "2FA": {
+      "enabled": false
+    }
+
+}
+
+}
+

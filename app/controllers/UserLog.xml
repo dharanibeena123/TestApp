@@ -1,0 +1,123 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="UserLog" conflictDetection="overwriteChanges" label="UserLog" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="[UserLog]" custom="true">
+      <text><![CDATA[SELECT *, 
+       CreatedBy AS UserName,
+	   convert(varchar,cast(DocDate as date),106) TxnDate,
+(
+    SELECT TOP 1 Name
+    FROM CompanyInfo c
+    WHERE c.OrgID = l.OrgID
+) OrgName, 
+(
+    SELECT TOP 1 StoreName
+    FROM Stores s
+    WHERE s.StoreID = l.StoreID
+) StoreName
+FROM [UserLog] l]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="USLID" type="Decimal" allowNulls="false" isPrimaryKey="true" label="Uslid" readOnly="true" />
+    <field name="DocID" type="Decimal" label="Doc#" showInSummary="true" />
+    <field name="DocNo" type="Decimal" label="Doc No" showInSummary="true" />
+    <field name="TxnNo" type="String" label="Txn No" length="20" showInSummary="true" />
+    <field name="DocDesc" type="String" label="Doc Desc" length="50" showInSummary="true" />
+    <field name="DocType" type="Int32" label="Doc Type" showInSummary="true" />
+    <field name="DocDate" type="DateTime" label="Doc Date" />
+    <field name="TxnStatus" type="Int32" label="Txn Status">
+      <items style="DropDownList">
+        <item value="0" text="New" />
+        <item value="1" text="Partially Close" />
+        <item value="2" text="Closed" />
+        <item value="3" text="Lines Added" />
+        <item value="4" text="Waiting for Approval" />
+        <item value="5" text="Rejected" />
+        <item value="6" text="Open" />
+        <item value="8" text="Cancelled" />
+      </items>
+    </field>
+    <field name="IsApproved" type="Int32" label="Is Approved">
+      <items style="DropDownList">
+        <item value="0" text="No" />
+        <item value="1" text="Approved" />
+      </items>
+    </field>
+    <field name="OrgID" type="Int32" label="Org#" />
+    <field name="StoreID" type="Int32" label="Store#" />
+    <field name="CreatedBy" type="String" label="Created By" length="150" />
+    <field name="CreatedDateTime" type="DateTime" label="Created Date Time" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="150" />
+    <field name="UpdatedDateTime" type="DateTime" label="Updated Date Time" />
+    <field name="Description" type="String" label="Description" length="500" />
+    <field name="UserName" type="String" label="User Name" length="120" showInSummary="true" allowNulls="false" />
+    <field name="StoreName" type="String" label="Store Name" length="150" />
+    <field name="OrgName" type="String" label="Organization Name" length="30" isVirtual="true">
+      <formula />
+    </field>
+    <field name="TxnDate" type="String" label="Txn Date" length="20" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="User Log" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="DocID" columns="15" hidden="true" />
+        <dataField fieldName="DocNo" columns="15" hidden="true" />
+        <dataField fieldName="OrgName" columns="25" />
+        <dataField fieldName="StoreName" columns="20" />
+        <dataField fieldName="TxnDate" columns="20" />
+        <dataField fieldName="TxnNo" columns="20" />
+        <dataField fieldName="Description" columns="20" />
+        <dataField fieldName="DocDesc" columns="20" />
+        <dataField fieldName="DocType" columns="15" hidden="true" />
+        <dataField fieldName="DocDate" columns="20" hidden="true" />
+        <dataField fieldName="TxnStatus" columns="20" />
+        <dataField fieldName="IsApproved" columns="20" />
+        <dataField fieldName="OrgID" columns="15" hidden="true" />
+        <dataField fieldName="StoreID" columns="15" hidden="true" />
+        <dataField fieldName="CreatedBy" columns="20" />
+        <dataField fieldName="CreatedDateTime" dataFormatString="t" columns="25" />
+        <dataField fieldName="UpdatedBy" columns="20" />
+        <dataField fieldName="UpdatedDateTime" dataFormatString="t" columns="20" />
+        <dataField fieldName="UserName" rows="5" hidden="true" />
+      </dataFields>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid" />
+    <actionGroup id="ag2" scope="Form">
+      <action id="a3" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+      <action id="a13" whenLastCommandName="Insert" commandName="Select" whenKeySelected="true" whenClientScript="this.hasDetails()" />
+    </actionGroup>
+    <actionGroup id="ag5" scope="ActionBar" headerText="Actions">
+      <action id="a1" commandName="ExportCsv" />
+      <action id="a2" />
+      <action id="a3" commandName="ExportRowset" />
+      <action id="a4" commandName="ExportRss" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag7" scope="ActionBar" headerText="Report">
+      <action id="a1" commandName="ReportAsPdf" />
+      <action id="a2" commandName="ReportAsImage" />
+      <action id="a3" commandName="ReportAsExcel" />
+      <action id="a4" commandName="ReportAsWord" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+</dataController>

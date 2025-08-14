@@ -1,0 +1,14 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 14
+
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "Lab", "app\", "5C63C28E-F874-4335-873F-7BBE985F4394"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Code On Time Items", "Code On Time Items", "{CF1098E5-8B8A-4988-BCCF-788FE4890FC7}"
+	ProjectSection(SolutionItems) = preProject
+		ClientLibrary.ar-SA.txt = ClientLibrary.ar-SA.txt
+		ClientLibrary.en-US.txt = ClientLibrary.en-US.txt
+		DataAquarium.Project.xml = DataAquarium.Project.xml
+		DataAquarium.Version.xml = DataAquarium.Version.xml
+	EndProjectSection
+EndProject

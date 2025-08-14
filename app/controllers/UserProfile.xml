@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="UserProfile" label="UserProfile" conflictDetection="overwriteChanges" handler="MyCompany.Rules.UserProfileBusinessRules" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="Users" custom="true">
+      <text><![CDATA[Select * from Users]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="UserID" type="Int32" allowNulls="false" isPrimaryKey="true" label="UserID" readOnly="true" />
+    <field name="UserName" type="String" label="Login User Name" length="120" showInSummary="true" allowNulls="false" />
+    <field name="FullName" type="String" label="Full Name" length="100" />
+    <field name="Password" type="String" label="Password" length="100" allowNulls="false" causesCalculate="true" />
+    <field name="DecPass" type="String" label="Dec Pass" length="50">
+      <formula />
+    </field>
+    <field name="Email" type="String" label="Email" length="100" showInSummary="true" />
+    <field name="Contact_Number" type="Decimal" label="Contact Number" allowNulls="false" />
+    <field name="Joining_Date" type="DateTime" label="Joining Date" allowNulls="false" />
+    <field name="Emp_Position" type="String" label="Employee Position" length="150" allowNulls="false" contextFields="LookUpTypeID=2">
+      <items dataView="grid1" />
+    </field>
+    <field name="CreatedBy" type="String" label="Created By" length="120" showInSummary="true" />
+    <field name="CreatedDatetime" type="DateTime" label="Created Datetime" showInSummary="true" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="120" showInSummary="true" />
+    <field name="UpdatedDatetime" type="DateTime" label="Updated Datetime" />
+    <field name="Picture" type="Byte[]" label="Picture" sourceFields="UserID" onDemand="true" onDemandHandler="UsersPhoto" onDemandStyle="Thumbnail" />
+    <field name="IsActive" type="Int32" label="Active">
+      <items style="DropDownList">
+        <item value="1" text="Yes" />
+        <item value="0" text="No" />
+      </items>
+    </field>
+    <field name="PhotoFileName" type="String" label="Photo File Name" length="150" />
+    <field name="PhotoContentType" type="String" label="Photo Content Type" length="150" />
+    <field name="PhotoLength" type="Int64" label="Photo Length" />
+    <field name="Photo" type="Byte[]" label="Photo" sourceFields="UserID" onDemand="true" onDemandHandler="UsersPhoto" onDemandStyle="Thumbnail" />
+  </fields>
+  <views>
+    <view id="grid1" type="Grid" commandId="command1" label="My Profile" sortExpression="UserID desc" tags="view-style-grid-disabled&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none" filter="UserID=@BusinessRules_UserID">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="Photo" columns="15" tag="item-thumb" />
+        <dataField fieldName="Picture" columns="15" hidden="true" />
+        <dataField fieldName="PhotoFileName" rows="5" hidden="true" />
+        <dataField fieldName="PhotoContentType" rows="5" hidden="true" />
+        <dataField fieldName="PhotoLength" columns="15" hidden="true" />
+        <dataField fieldName="UserID" columns="15" />
+        <dataField fieldName="UserName" columns="30" />
+        <dataField fieldName="FullName" columns="30" hidden="true" />
+        <dataField fieldName="Password" columns="30" textMode="Password" hidden="true" />
+        <dataField fieldName="Email" columns="25" hidden="true" />
+        <dataField fieldName="Contact_Number" columns="15" />
+        <dataField fieldName="Joining_Date" columns="10" />
+        <dataField fieldName="Emp_Position" columns="10" />
+      </dataFields>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a3" commandName="Custom" headerText="Close" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Custom" headerText="Close" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" headerText="Close" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+  </actions>
+  <businessRules>
+    <rule id="r100" commandName="Insert|Update" type="Code" phase="Before" />
+    <rule id="r101" type="Sql" commandName="Insert" phase="Before" name="UserName_Validator"><![CDATA[if exists(select 1 from Users where UserName = @UserName)
+begin
+    /* prevent the default action processing */
+    set @BusinessRules_PreventDefault = 1
+    /* set the focus on the field and display an error */
+    set @Result_Focus = 'UserName,Entered UserName already exists. Please try another'
+end
+]]></rule>
+    <rule id="r102" commandName="Calculate" type="Sql" phase="Execute"><![CDATA[
+SET @DecPass=@Password]]></rule>
+    <rule id="r103" commandName="Insert" type="Sql" phase="After"><![CDATA[
+SET @Result_Refresh=1
+SET @Result_Continue=1]]></rule>
+    <rule id="r104" commandName="Insert|Update|Delete" type="Sql" phase="Before" name="Roles"><![CDATA[IF EXISTS
+(
+    SELECT 1
+    FROM UserRoles
+    WHERE UserID = @BusinessRules_UserId
+          AND RoleName IN('Administrators', 'Administration')
+    AND FullAccessYN= 0
+)
+    BEGIN
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_ShowAlert = 'Dear '+@BusinessRules_UserName + ' you dont have the privilege to create or edit the document';
+    END;]]></rule>
+  </businessRules>
+  <blobAdapterConfig>Field: Photo
+Storage-System: File
+Path-Template: D:\ERPApplicationTest\ERPDocuments\Users\{UserID}-{PhotoFileName}</blobAdapterConfig>
+</dataController>

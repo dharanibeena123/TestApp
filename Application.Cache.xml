@@ -1,0 +1,187 @@
+<application snapshot="true" integrity="checked" xmlns="urn:schemas-codeontime-com:data-aquarium-application" xmlns:m="urn:codeontime:data-map" xmlns:dm="urn:schemas-codeontime-com:data-model">
+  <pages>
+    <page name="Home" path="Profile Details" index="1000" useExtenders="false" offline="false" kiosk="false" generate="Always" customStyle="material-icon-account_box">
+      <containers>
+        <container id="c101" flow="NewRow" />
+      </containers>
+      <dataViews>
+      </dataViews>
+    </page>
+    <page name="Dashboard" path="Dashboard" index="1010" title="Dashboard" roles="*" useExtenders="false" offline="false" kiosk="false" generate="Always" />
+    <page name="Users" path="Users" index="1020" title="Users" roles="*" useExtenders="false" offline="false" kiosk="false" generate="Always" />
+  </pages>
+  <userControls>
+    <userControl name="Login" prefix="uc" generate="FirstTimeOnly">
+      <body>&lt;link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css"&gt;
+    &lt;link rel="stylesheet" href="https://www.w3schools.com/lib/w3-theme-black.css"&gt;
+    &lt;!--&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"&gt;--&gt;
+
+    &lt;link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"&gt;
+ &lt;%--   &lt;script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"&gt;&lt;/script&gt;--%&gt;
+    &lt;style&gt;
+        
+       .container{
+
+    position: relative;
+    top: 20%;
+    height:46%;
+    background-color: white;
+    width: 29%;
+    float: right;
+    right: 130px;
+    border-radius:8px;
+}
+
+       .app-min-lg .container {
+    width: 17%;
+    height: 46%;
+}
+
+
+    .logo{
+  /* The image used */
+  min-height: 600px;
+
+  /* Center and scale the image nicely */
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: relative;
+}
+    .app-bootstrap:not(.has-navbar-static-top) {
+    padding-top: 0;
+    padding-bottom:0;
+}
+ 
+ .app-min-md .carousel-indicators {
+
+    display: none;
+}      
+&lt;/style&gt;            
+&lt;div data-app-role="page" data-content-framework="bootstrap"&gt;
+        
+        &lt;!-- Main jumbotron for a primary marketing message or call to action --&gt;
+         &lt;div id="carousel-example-generic" class="carousel slide" data-ride="carousel"&gt;
+                &lt;!-- Indicators --&gt;
+                &lt;ol class="carousel-indicators"&gt;
+                    &lt;li data-target="#carousel-example-generic" data-slide-to="0" class="active"&gt;&lt;/li&gt;
+                    &lt;li data-target="#carousel-example-generic" data-slide-to="1"&gt;&lt;/li&gt;
+                    &lt;li data-target="#carousel-example-generic" data-slide-to="2"&gt;&lt;/li&gt;
+                &lt;/ol&gt;
+                &lt;!-- Wrapper for slides --&gt;
+                &lt;div class="carousel-inner"&gt;
+                    &lt;div class="item active" style="height:700px"&gt;
+
+                        &lt;img src="./images/bcimg.jpg" style="width:50%;height:100%" /&gt;                        
+                        &lt;div class="logo" style="float: left;width: 50%;top:6%;"&gt;
+                            
+                        &lt;/div&gt;
+                        &lt;div class="container"&gt;
+            
+                &lt;div class="navbar-collapse"&gt;
+                    &lt;div class="navbar-form navbar-right" role="form"&gt;
+                        &lt;h3 style="color: #1ccf1c;""&gt;Login&lt;/h3&gt;
+                        &lt;br /&gt;                         
+                        &lt;div class="form-group"&gt;
+                            &lt;input id="login-user-name" type="text" placeholder="Username" class="form-control" autocapitalize="off"&gt;
+                        &lt;/div&gt;
+                        &lt;br /&gt; 
+                        &lt;br /&gt;                                      
+                        &lt;div class="form-group"&gt;
+                            &lt;input id="login-password" type="password" placeholder="Password" class="form-control"&gt;
+                        &lt;/div&gt;
+                        &lt;br /&gt;
+                        &lt;br /&gt;
+                        &lt;button id="login-button" class="btn btn-success"&gt;SIGN IN&lt;/button&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;!--/.navbar-collapse --&gt;
+            &lt;/div&gt;                       
+                        &lt;!--&lt;div class="carousel-caption"&gt;
+                            &lt;h2&gt;Connect, Optimize and Automate Your Enterprise Fleet&lt;/h2&gt;
+                            &lt;p&gt;Our enterprise fleet management platform gives you the big picture by connecting your assets, people and work together on one platform to improve safety, efficiency and compliance.&lt;/p&gt;
+                        &lt;/div&gt;--&gt;
+                    &lt;/div&gt;
+                    
+                &lt;/div&gt;
+
+              
+
+               &lt;/div&gt;               
+            
+            
+        &lt;/div&gt;
+    &lt;/div&gt; 
+
+
+&lt;/div&gt;
+
+
+    &lt;script type="text/javascript"&gt;
+        (function () {
+            var resources = Web.MembershipResources.Messages;
+
+            function performLogin(username, password) {
+
+                var userNameElem = $('#login-user-name'),
+                    passwordElem = $('#login-password');
+
+                if (!username)
+                    username = userNameElem.val();
+                if (!password)
+                    password = passwordElem.val();
+
+                if (!username)
+                    $app.alert(resources.BlankUserName, function () {
+                        userNameElem.focus();
+                    });
+                else if (!password)
+                    $app.alert(resources.BlankPassword, function () {
+                        passwordElem.focus();
+                    });
+                else
+                    $app.login(username, password, true,
+                        function () {
+                            setTimeout(function() {
+                              $app._navigated = true;
+                              // Option #1 - navigate to the protected page specified in ReturnUrl 
+                              //var returnUrl = window.location.href.match(/\?ReturnUrl=(.+)$/);
+                              //window.location.replace(returnUrl &amp;&amp; decodeURIComponent(returnUrl[1]) || __baseUrl);
+
+                              // Option #2 - always allow the app to choose the landing page after the successful login
+                              window.location.replace(__baseUrl);
+                            });
+                        },
+                        function () {
+                            $app.alert(resources.InvalidUserNameAndPassword, function () {
+                                userNameElem.focus();
+                            });
+                        });
+                return false;
+            }
+
+            $(document)
+                .on('click', '#login-button', function () {
+                    performLogin();
+                })
+                .on('click', '#admin-login', function () {
+                    performLogin('admin', 'admin123%');
+                })
+                .on('click', '#user-login', function () {
+                    performLogin('user', 'user123%');
+                })
+                .on('keydown', 'input', function (event) {
+                    if (event.which == 13) {
+                        event.preventDefault();
+                        performLogin();
+                        return false;
+                    }
+                });
+        })();
+    &lt;/script&gt;
+
+            </body>
+    </userControl>
+    <userControl name="RefreshData" prefix="uc" generate="FirstTimeOnly" />
+  </userControls>
+</application>

@@ -1,0 +1,456 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dataController name="Users" conflictDetection="overwriteChanges" label="Users" handler="MyCompany.Rules.UsersBusinessRules" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="command1" type="Text" tableName="Users" custom="true">
+      <text><![CDATA[SELECT *
+FROM Users ]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="UserID" type="Int32" allowNulls="false" isPrimaryKey="true" label="EmployeeID" readOnly="true" />
+    <field name="UserName" type="String" label="Email" length="120" showInSummary="true" allowNulls="false" />
+    <field name="FullName" type="String" label="Employee Full Name" length="100" allowNulls="false" />
+    <field name="Password" type="String" label="Password" length="100" allowNulls="false" causesCalculate="true" />
+    <field name="DecPass" type="String" label="Dec Pass" length="50">
+      <formula />
+    </field>
+    <field name="Email" type="String" label="Email" length="100" showInSummary="true" allowNulls="false" />
+    <field name="Contact_Number" type="Decimal" label="Contact Number" allowNulls="false" />
+    <field name="Joining_Date" type="DateTime" label="Joining Date" allowNulls="false" />
+    <field name="Emp_Position" type="String" label="Employee Position" length="150" allowNulls="false" contextFields="LookUpTypeID=2">
+      <items dataView="grid1" />
+    </field>
+    <field name="CreatedBy" type="String" label="Created By" length="120" showInSummary="true" />
+    <field name="CreatedDatetime" type="DateTime" label="Created Datetime" showInSummary="true" />
+    <field name="UpdatedBy" type="String" label="Updated By" length="120" showInSummary="true" />
+    <field name="UpdatedDatetime" type="DateTime" label="Updated Datetime" />
+    <field name="Picture" type="Byte[]" label="Picture" sourceFields="UserID" onDemand="true" onDemandHandler="UsersPicture" onDemandStyle="Thumbnail" />
+    <field name="IsActive" type="Int32" label="Status" allowNulls="false">
+      <items style="RadioButtonList">
+        <item value="1" text="Enabled" />
+        <item value="0" text="Disabled" />
+      </items>
+    </field>
+    <field name="Photo" type="Byte[]" label="Photo" sourceFields="UserID" onDemand="true" onDemandHandler="UsersPhoto" onDemandStyle="Thumbnail" />
+    <field name="PhotoFileName" type="String" label="Photo File Name" length="150" />
+    <field name="PhotoContentType" type="String" label="Photo Content Type" length="150" />
+    <field name="PhotoLength" type="Int64" label="Photo Length" />
+    <field name="UpdatePassYN" type="Int16" label="Update Pass YN" />
+    <field name="OldPassword" type="String" label="Old Password" length="150" computed="true" isVirtual="true" allowNulls="false" />
+    <field name="RoleGroup_Name" type="String" label="Employee Role" length="150" allowNulls="false">
+      <items dataView="grid1" copy="GroupID=GroupID" />
+    </field>
+    <field name="GroupID" type="Int64" label="Group ID" />
+    <field name="GoalRating" type="Int64" label="Globle Rating" computed="true" isVirtual="true" length="150">
+      <formula>SELECT  avg(GM.[PercentageOfCompletion])
+FROM Goal_Management GM
+WHERE GM.AssignedToID = UserID
+</formula>
+    </field>
+    <field name="Current_Rating" type="String" label="Current Rating" length="50" allowNulls="false">
+      <items dataView="grid1" />
+    </field>
+    <field name="EmployeeNo" type="Int64" allowNulls="false" label="Employee No" length="150" />
+    <field name="Leaves" type="Int16" label="Leaves" />
+    <field name="WFH" type="Int16" label="WFH" />
+    <field name="Manager" type="String" label="Manager" length="500" allowNulls="false">
+      <items style="Lookup" dataController="Users" dataView="ActiveEmployees" dataTextField="FullName" dataValueField="FullName" copy="ManagerID=UserID" />
+    </field>
+    <field name="ManagerID" type="Int64" label="Manager ID" />
+    <field name="UserRoles" type="DataView" label="User Roles">
+      <dataView controller="UserRoles" view="grid1" />
+    </field>
+  </fields>
+  <views>
+    <view id="ActiveEmployees" type="Grid" commandId="command1" label="Active Employee Information" sortExpression="UserID desc" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none" filter="IsActive=1" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="Photo" columns="15" />
+        <dataField fieldName="Picture" columns="15" />
+        <dataField fieldName="EmployeeNo" columns="30" />
+        <dataField fieldName="UserID" columns="15" hidden="true" />
+        <dataField fieldName="FullName" columns="30" />
+        <dataField fieldName="RoleGroup_Name" columns="30" />
+        <dataField fieldName="PhotoFileName" rows="5" hidden="true" />
+        <dataField fieldName="PhotoContentType" rows="5" hidden="true" />
+        <dataField fieldName="PhotoLength" columns="15" hidden="true" />
+        <dataField fieldName="UserName" columns="30" />
+        <dataField fieldName="Email" columns="10" hidden="true" />
+        <dataField fieldName="Contact_Number" columns="15" />
+        <dataField fieldName="Joining_Date" columns="10" tag="calendar-disabled" />
+        <dataField fieldName="Emp_Position" columns="20" />
+        <dataField fieldName="IsActive" columns="15" />
+        <dataField fieldName="UpdatePassYN" columns="15" hidden="true" />
+        <dataField fieldName="Manager" textMode="Text" />
+        <dataField fieldName="ManagerID" columns="15" hidden="true" />
+      </dataFields>
+      <styles>
+        <expression type="ClientScript" result="Enabled" test="$row.IsActive==1" />
+        <expression type="ClientScript" result="Disabled" test="$row.IsActive==0" />
+      </styles>
+    </view>
+    <view id="editForm1" type="Form" commandId="command1" label="Edit User" baseViewId="createForm1">
+      <headerText />
+      <categories />
+    </view>
+    <view id="createForm1" type="Form" commandId="command1" label="New User">
+      <headerText />
+      <categories>
+        <category headerText="User Information" id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="EmployeeNo" columns="50" textMode="Static" />
+            <dataField fieldName="FullName" />
+            <dataField fieldName="Email" hidden="true" />
+            <dataField fieldName="Joining_Date" columns="10" />
+            <dataField fieldName="RoleGroup_Name" columns="50" tag="lookup-details-hidden" />
+            <dataField fieldName="GroupID" columns="15" hidden="true" />
+            <dataField fieldName="Emp_Position" columns="50" tag="lookup-details-hidden" />
+            <dataField fieldName="Contact_Number" columns="15" />
+            <dataField fieldName="DecPass" columns="50" hidden="true" />
+            <dataField fieldName="UserName" />
+            <dataField fieldName="Password" textMode="Password" toolTip="Password length should be minimum 7 characters with comibination of Alphabets, Numbers and Special Characters" />
+            <dataField fieldName="IsActive" columns="15" tag="lookup-details-hidden" hidden="true" />
+            <dataField fieldName="CreatedBy" columns="20" hidden="true" />
+            <dataField fieldName="CreatedDatetime" dataFormatString="t" columns="25" hidden="true" />
+            <dataField fieldName="UpdatedBy" columns="20" hidden="true" />
+            <dataField fieldName="UpdatedDatetime" dataFormatString="t" columns="25" hidden="true" />
+            <dataField fieldName="UserID" columns="15" hidden="true" />
+            <dataField fieldName="UpdatePassYN" columns="15" hidden="true" />
+            <dataField fieldName="Photo" columns="15" />
+            <dataField fieldName="Picture" columns="15" hidden="true" />
+            <dataField fieldName="PhotoFileName" columns="20" textMode="Static" hidden="true" />
+            <dataField fieldName="PhotoContentType" columns="20" textMode="Static" hidden="true" />
+            <dataField fieldName="PhotoLength" columns="15" textMode="Static" hidden="true" />
+            <dataField fieldName="Manager" columns="20" />
+            <dataField fieldName="ManagerID" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="NotActiveEmployee" type="Grid" commandId="command1" label="Non Active Employee Information" sortExpression="UserID desc" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none" filter="IsActive=0" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="Photo" columns="15" hidden="true" />
+        <dataField fieldName="Picture" columns="15" hidden="true" />
+        <dataField fieldName="UserID" columns="15" hidden="true" />
+        <dataField fieldName="EmployeeNo" columns="30" />
+        <dataField fieldName="FullName" columns="30" />
+        <dataField fieldName="PhotoFileName" rows="5" hidden="true" />
+        <dataField fieldName="PhotoContentType" rows="5" hidden="true" />
+        <dataField fieldName="PhotoLength" columns="15" hidden="true" />
+        <dataField fieldName="Email" columns="10" hidden="true" />
+        <dataField fieldName="UserName" columns="30" />
+        <dataField fieldName="Contact_Number" columns="15" />
+        <dataField fieldName="Joining_Date" columns="10" tag="calendar-disabled" />
+        <dataField fieldName="Emp_Position" columns="20" />
+        <dataField fieldName="IsActive" columns="15" />
+        <dataField fieldName="UpdatePassYN" columns="15" hidden="true" />
+        <dataField fieldName="Manager" columns="20" />
+        <dataField fieldName="ManagerID" columns="15" hidden="true" />
+      </dataFields>
+      <styles>
+        <expression type="ClientScript" result="Enabled" test="$row.IsActive==1" />
+        <expression type="ClientScript" result="Disabled" test="$row.IsActive==0" />
+      </styles>
+    </view>
+    <view id="LogUser" commandId="command1" type="Grid" label="Login User" filter="UserID=@BusinessRules_UserID" tags="view-style-grid-disabled&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none" showInSelector="false">
+      <dataFields>
+        <dataField fieldName="Photo" columns="15" />
+        <dataField fieldName="Picture" columns="15" hidden="true" />
+        <dataField fieldName="UserID" columns="15" />
+        <dataField fieldName="FullName" columns="30" />
+        <dataField fieldName="PhotoFileName" rows="5" hidden="true" />
+        <dataField fieldName="PhotoContentType" rows="5" hidden="true" />
+        <dataField fieldName="PhotoLength" columns="15" hidden="true" />
+        <dataField fieldName="RoleGroup_Name" columns="30" />
+        <dataField fieldName="UserName" columns="30" hidden="true">
+          <headerText>Employee Name</headerText>
+        </dataField>
+        <dataField fieldName="Email" columns="10" hidden="true" />
+        <dataField fieldName="Contact_Number" columns="15" />
+        <dataField fieldName="Joining_Date" columns="10" tag="calendar-disabled" />
+        <dataField fieldName="Emp_Position" columns="20" />
+        <dataField fieldName="IsActive" columns="15" hidden="true" />
+        <dataField fieldName="UpdatePassYN" columns="15" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="editForm2" type="Form" commandId="command1" label="Edit User">
+      <headerText />
+      <categories>
+        <category headerText="User Information" id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="FullName" textMode="Static" />
+            <dataField fieldName="Email" hidden="true" />
+            <dataField fieldName="Joining_Date" columns="10" hidden="true" />
+            <dataField fieldName="Emp_Position" columns="50" hidden="true" tag="lookup-details-hidden" />
+            <dataField fieldName="Contact_Number" columns="15" hidden="true" />
+            <dataField fieldName="DecPass" columns="50" hidden="true" />
+            <dataField fieldName="UserName" hidden="true" />
+            <dataField fieldName="OldPassword" columns="50" />
+            <dataField fieldName="Password" textMode="Password" toolTip="Password length should be minimum 7 characters with comibination of Alphabets, Numbers and Special Characters">
+              <headerText>New Password</headerText>
+            </dataField>
+            <dataField fieldName="IsActive" columns="15" hidden="true" tag="lookup-details-hidden" />
+            <dataField fieldName="CreatedBy" columns="20" hidden="true" />
+            <dataField fieldName="CreatedDatetime" dataFormatString="t" columns="25" hidden="true" />
+            <dataField fieldName="UpdatedBy" columns="20" hidden="true" />
+            <dataField fieldName="UpdatedDatetime" dataFormatString="t" columns="25" hidden="true" />
+            <dataField fieldName="UserID" columns="15" hidden="true" />
+            <dataField fieldName="UpdatePassYN" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    <view id="RateEMPgrid" type="Grid" commandId="command1" label="Employee Rating" tags="view-style-grid&#xD;&#xA;view-style-cards-disabled&#xD;&#xA;view-style-list-disabled&#xD;&#xA;view-style-map-disabled&#xD;&#xA;view-style-charts-disabled&#xD;&#xA;inline-editing-option-none&#xD;&#xA;multi-select-none" filter="IsActive=1" showInSelector="false">
+      <headerText />
+      <dataFields>
+        <dataField fieldName="Photo" columns="15" hidden="true" />
+        <dataField fieldName="Picture" columns="15" hidden="true" />
+        <dataField fieldName="UserID" columns="15" hidden="true" />
+        <dataField fieldName="EmployeeNo" columns="30" />
+        <dataField fieldName="FullName" columns="30">
+          <headerText>Employee Name</headerText>
+        </dataField>
+        <dataField fieldName="PhotoFileName" rows="5" hidden="true" />
+        <dataField fieldName="PhotoContentType" rows="5" hidden="true" />
+        <dataField fieldName="PhotoLength" columns="15" hidden="true" />
+        <dataField fieldName="UserName" columns="30" />
+        <dataField fieldName="Email" columns="10" hidden="true" />
+        <dataField fieldName="Contact_Number" columns="15" hidden="true" />
+        <dataField fieldName="Joining_Date" columns="10" tag="calendar-disabled" hidden="true" />
+        <dataField fieldName="Emp_Position" columns="20" hidden="true" />
+        <dataField fieldName="IsActive" columns="15" hidden="true" />
+        <dataField fieldName="UpdatePassYN" columns="15" hidden="true" />
+        <dataField fieldName="GoalRating" rows="5" />
+        <dataField fieldName="Current_Rating" columns="50" />
+      </dataFields>
+      <styles>
+        <expression type="ClientScript" result="Enabled" test="$row.IsActive==1" />
+        <expression type="ClientScript" result="Disabled" test="$row.IsActive==0" />
+      </styles>
+    </view>
+    <view id="RateEMPEdit" type="Form" commandId="command1" label="New User">
+      <headerText />
+      <categories>
+        <category headerText="Employee Information" id="c1" flow="NewColumn">
+          <dataFields>
+            <dataField fieldName="FullName" columns="50" textMode="Static" />
+            <dataField fieldName="GoalRating" columns="50" textMode="Static" />
+            <dataField fieldName="Current_Rating" columns="50" />
+            <dataField fieldName="Email" hidden="true" />
+            <dataField fieldName="Joining_Date" columns="10" hidden="true" />
+            <dataField fieldName="RoleGroup_Name" columns="50" tag="lookup-details-hidden" hidden="true" />
+            <dataField fieldName="GroupID" columns="15" hidden="true" />
+            <dataField fieldName="Emp_Position" columns="50" tag="lookup-details-hidden" hidden="true" />
+            <dataField fieldName="Contact_Number" columns="15" hidden="true" />
+            <dataField fieldName="DecPass" columns="50" hidden="true" />
+            <dataField fieldName="UserName" hidden="true" />
+            <dataField fieldName="Password" textMode="Password" toolTip="Password length should be minimum 7 characters with comibination of Alphabets, Numbers and Special Characters" hidden="true" />
+            <dataField fieldName="IsActive" columns="15" tag="lookup-details-hidden" hidden="true" />
+            <dataField fieldName="CreatedBy" columns="20" hidden="true" />
+            <dataField fieldName="CreatedDatetime" dataFormatString="t" columns="25" hidden="true" />
+            <dataField fieldName="UpdatedBy" columns="20" hidden="true" />
+            <dataField fieldName="UpdatedDatetime" dataFormatString="t" columns="25" hidden="true" />
+            <dataField fieldName="UserID" columns="15" hidden="true" />
+            <dataField fieldName="UpdatePassYN" columns="15" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup id="ag1" scope="Grid">
+      <action id="a1" commandName="Select" commandArgument="editForm1" whenView="ActiveEmployees|NotActiveEmployee" />
+      <action id="a104" commandName="Select" commandArgument="RateEMPEdit" whenView="RateEMPgrid" />
+      <action commandName="Select" id="a100" whenView="LogUser" />
+      <action commandName="SQL" headerText="Disable User" confirmation="Are You Want Sure?" id="a101" whenView="ActiveEmployees" roles="Administration" notify="User  disabled successfully.................">
+        <data><![CDATA[IF EXISTS
+(
+    SELECT TOP 1 EMPID
+    FROM Assigne_Employees
+    WHERE EMPID = @UserID
+)
+    BEGIN
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_ShowAlert = 'Can Not Dissable EMployee This Employee Assigned To Project.';
+    END;
+    ELSE
+    BEGIN
+        UPDATE Users
+          SET 
+              IsActive = 0, 
+              [OldPassword] = Password, 
+              [OldDecPassword] = DecPass, 
+              Password = 'vlv0m0QNkveqkpglC2HMFTtaR3k=', 
+              DecPass = '#@zyxan123'
+        WHERE UserID = @UserID;
+    END;]]></data>
+      </action>
+      <action commandName="SQL" headerText="Enable User" confirmation="Are You Want Sure?" id="a102" whenView="NotActiveEmployee" roles="Administration" notify="User Enable successfully.................">
+        <data><![CDATA[UPDATE Users
+  SET 
+      IsActive = 1, 
+      Password = [OldPassword], 
+      DecPass = [OldDecPassword]
+WHERE UserID = @UserId;]]></data>
+      </action>
+      <action commandName="Delete" id="a103" whenView="NotActiveEmployee" />
+    </actionGroup>
+    <actionGroup id="ag2" scope="Form">
+      <action id="a1" commandName="Edit" />
+      <action id="a3" commandName="Custom" headerText="Close" />
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a6" whenLastCommandName="Edit" commandName="Custom" headerText="Close" />
+      <action id="a7" whenLastCommandName="New" commandName="Insert" />
+      <action id="a8" whenLastCommandName="New" commandName="Cancel" headerText="Close" />
+      <action id="a9" whenLastCommandName="Duplicate" commandName="Insert" />
+      <action id="a10" whenLastCommandName="Duplicate" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag3" scope="ActionBar" headerText="New" flat="true">
+      <action id="a1" commandName="New" commandArgument="createForm1" cssClass="NewIcon" whenView="ActiveEmployees" />
+    </actionGroup>
+    <actionGroup id="ag4" scope="ActionBar" headerText="Edit/Delete" flat="true">
+      <action commandName="Edit" commandArgument="editForm2" id="a100" whenView="LogUser" whenLastCommandName="Edit" />
+    </actionGroup>
+    <actionGroup id="ag6" scope="ActionBar" headerText="Record">
+      <action id="a1" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a2" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a3" whenLastCommandName="New" commandName="Insert" />
+      <action id="a4" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag8" scope="Row">
+      <action id="a4" whenLastCommandName="Edit" commandName="Update" />
+      <action id="a5" whenLastCommandName="Edit" commandName="Cancel" />
+      <action id="a6" whenLastCommandName="New" commandName="Insert" />
+      <action id="a7" whenLastCommandName="New" commandName="Cancel" />
+    </actionGroup>
+    <actionGroup id="ag100" scope="ActionColumn" headerText="Update" flat="false">
+      <action commandName="Edit" commandArgument="editForm2" headerText="Update Password" id="a100" whenClientScript="[UpdatePassYN]==0" whenView="LogUser" notify="Password Updated Successfully........." />
+    </actionGroup>
+  </actions>
+  <businessRules>
+    <rule id="r106" commandName="New" type="Sql" phase="Execute"><![CDATA[SET @IsActive=1
+SET @UpdatePassYN=0
+
+
+SELECT @EmployeeNo=MAX(EmployeeNo)+1
+FROM USERS
+ ]]></rule>
+    <rule id="r100" commandName="Insert|Update" type="Code" phase="Before" />
+    <rule id="r101" type="Sql" commandName="Insert" phase="Before" name="UserName_Validator" view="createForm1"><![CDATA[IF EXISTS
+(
+    SELECT 1
+    FROM Users
+    WHERE UserName = @UserName
+)
+    BEGIN
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_Focus = 'UserName,Entered UserName already exists. Please try another';
+    END]]></rule>
+    <rule id="r102" commandName="Calculate" type="Sql" phase="Execute" view="createForm1|editForm1|editForm2"><![CDATA[SET @DecPass=@Password]]></rule>
+    <rule id="r103" commandName="Insert" type="Sql" phase="After" view="xxxx"><![CDATA[declare @User bigint
+select @User=MAX(UserID) from Users
+
+INSERT INTO [dbo].[UserDataPrivacy]
+           ([UserID]
+           ,[UserName]
+           ,[PUserID]
+           ,[PUserName]
+           ,[CreatedBy]
+           ,[CreatedDateTime]
+           ,[UpdatedBy]
+           ,[UpdatedDateTime])
+     VALUES
+           (
+		   @User,
+		   @UserName,
+		   @User,
+		   @UserName,
+		   @BusinessRules_UserName,
+		   getdate(),
+		   @BusinessRules_UserName,
+		   getdate()
+		   )
+
+SET @Result_Refresh=1
+SET @Result_Continue=1]]></rule>
+    <rule id="r104" commandName="Insert|Update|Delete" type="Sql" phase="Before" name="Roles" view="xxxx"><![CDATA[IF EXISTS
+(
+    SELECT 1
+    FROM UserRoles
+    WHERE UserID = @BusinessRules_UserId
+          AND RoleName IN('Administrators', 'Administration')
+    AND FullAccessYN= 0
+)
+    BEGIN
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_ShowAlert = 'Dear '+@BusinessRules_UserName + ' you dont have the privilege to create or edit the document';
+    END;]]></rule>
+    <rule id="r105" type="Sql" commandName="Update" phase="Before" name="UserName_Validator" view="createForm1|editForm1|editForm2"><![CDATA[DECLARE @UserNamed NVARCHAR(100), @EmpIDD INT;
+SELECT @UserNamed = UserName
+FROM Users
+WHERE UserID = @UserID;
+IF @UserNamed != @UserName
+    BEGIN
+        IF EXISTS
+        (
+            SELECT 1
+            FROM Users
+            WHERE UserName = @UserName
+        )
+            BEGIN
+                SET @BusinessRules_PreventDefault = 1;
+                SET @Result_Focus = 'UserName,Entered UserName already exists. Please try another';
+            END;
+    END;
+
+	]]></rule>
+    <rule id="r107" commandName="Insert|Update" type="Sql" phase="Before" view="createForm1|editForm1|editForm2"><![CDATA[IF @Joining_Date > GETDATE()
+BEGIN
+ SET @BusinessRules_PreventDefault = 1;
+    SET @Result_Focus = 'Joining_Date, Joining date cannot be in the future.';
+    
+END;
+
+
+
+IF @GroupID > 0
+    BEGIN
+        DELETE FROM UserRoles
+        WHERE UserID = @UserID;
+        INSERT INTO [dbo].[UserRoles]
+        ([UserID], 
+         [RoleID], 
+         [RoleName], 
+         GroupID,
+		 AccessYN
+        )
+               SELECT U.UserID, 
+                      AM.[AccessMenuID], 
+                      AM.[AccessMenuName], 
+                      U.GroupID,
+					  AM.AccessYN
+               FROM USERS U
+                    INNER JOIN [dbo].Access_Menu AM ON  AM.GroupID=@GroupID
+               WHERE U.UserID = @UserID;
+    END;
+
+]]></rule>
+    <rule id="r108" commandName="Update" view="editForm2" type="Sql" phase="Before"><![CDATA[DECLARE @OldPass NVARCHAR(100);
+SELECT @OldPass = DecPass
+FROM Users U
+WHERE U.UserID = @BusinessRules_UserID;
+IF @OldPass != @OldPassword
+    BEGIN
+        SET @BusinessRules_PreventDefault = 1;
+        SET @Result_Focus = 'OldPassword,Old Password InCorrect.';
+    END;
+    ELSE
+    BEGIN
+        SET @UpdatePassYN = 1;
+    END;]]></rule>
+  </businessRules>
+  <blobAdapterConfig>Field: Photo
+Storage-System: File
+Path-Template: D:\DocsFileData\Photos\Users\{UserID}-{PhotoFileName}</blobAdapterConfig>
+</dataController>
